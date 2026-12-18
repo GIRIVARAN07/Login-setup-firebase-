@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f97316" />
+  <title>Welcome | Orange Auth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro-panel">
+      <a class="brand" href="#" aria-label="Orange Auth home">
+        <span class="brand-mark">O</span><span>orange<span class="brand-light">auth</span></span>
+      </a>
+      <div class="intro-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE. SECURE. YOURS.</span>
+        <h1>Your account.<br><span>Your space.</span></h1>
+        <p>A simple, secure place to get started. Create an account or sign in to continue.</p>
+      </div>
+      <div class="intro-footer">
+        <span class="footer-line"></span>
+        <span>Authentication powered by Firebase</span>
+      </div>
+      <div class="decor decor-one"></div>
+      <div class="decor decor-two"></div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-wrap">
+        <div class="mobile-brand"><span class="brand-mark">O</span> orange<span class="brand-light">auth</span></div>
+        <div class="form-heading" id="formHeading">
+          <p class="form-kicker" id="formKicker">WELCOME BACK</p>
+          <h2 id="formTitle">Sign in to your account</h2>
+          <p class="subheading" id="formSubtitle">Enter your details to continue.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Authentication options">
+          <button class="tab active" id="signInTab" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button class="tab" id="signUpTab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <form id="authForm" novalidate>
+          <div class="field" id="nameField" hidden>
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" placeholder="Your full name" autocomplete="name" />
+            <small class="field-error" id="nameError"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            <small class="field-error" id="emailError"></small>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="password">Password</label>
+              <button type="button" class="text-button" id="forgotPassword">Forgot password?</button>
+            </div>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button class="password-toggle" type="button" id="togglePassword" aria-label="Show password">Show</button>
+            </div>
+            <small class="field-error" id="passwordError"></small>
+          </div>
+
+          <div class="field" id="confirmField" hidden>
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password" />
+            <small class="field-error" id="confirmError"></small>
+          </div>
+
+          <button class="submit-button" id="submitButton" type="submit">
+            <span id="submitText">Sign in</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <p class="switch-copy" id="switchCopy">Don't have an account? <button class="text-button" id="switchMode" type="button">Create one</button></p>
+
+        <div class="success-state" id="successState" hidden>
+          <div class="success-icon">✓</div>
+          <p class="form-kicker">AUTHENTICATED</p>
+          <h2 id="successTitle">You're signed in.</h2>
+          <p id="successMessage">Your account is ready.</p>
+          <button class="submit-button" id="signOutButton" type="button">Sign out <span class="button-arrow">→</span></button>
+        </div>
+
+        <p class="legal-copy">By continuing, you agree to use this service responsibly.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
